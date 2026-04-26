@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gala · Clínica Dental Gallego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-1: #f5f6ff;
+    --bg-2: #eef0ff;
+    --bg-3: #e7eaff;
+    --primary: #5b6cf7;
+    --primary-dark: #4554d6;
+    --primary-light: #eef0ff;
+    --text-strong: #15203d;
+    --text: #2a3556;
+    --text-soft: #6c7593;
+    --text-muted: #9097b3;
+    --card-bg: #ffffff;
+    --card-border: rgba(91, 108, 247, 0.1);
+    --shadow-sm: 0 2px 8px rgba(91, 108, 247, 0.06);
+    --shadow-md: 0 8px 24px rgba(91, 108, 247, 0.1);
+    --shadow-lg: 0 16px 48px rgba(91, 108, 247, 0.15);
+  }
+  html, body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.12), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(91, 108, 247, 0.1), transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: relative; z-index: 2;
+    padding: 24px 40px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .topbar-logo {
+    width: 36px; height: 36px;
+    background: white;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-name {
+    font-size: 18px; font-weight: 600;
+    color: var(--primary);
+    letter-spacing: -0.2px;
+  }
+
+  /* LAYOUT */
+  .layout {
+    position: relative; z-index: 1;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 12px 40px 30px;
+    display: grid;
+    grid-template-columns: 1fr 600px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* COLUMNA IZQUIERDA */
+  .col-left { display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--text-muted); font-weight: 500;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-size: 56px; line-height: 1.05;
+    font-weight: 800; color: var(--text-strong);
+    letter-spacing: -2px;
+    margin: -4px 0 8px;
+  }
+  .hero-divider {
+    width: 60px; height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin: 4px 0 14px;
+  }
+  .hero-subtitle {
+    font-size: 26px; line-height: 1.3;
+    color: var(--text); font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  .hero-subtitle .accent { color: var(--primary); font-weight: 500; }
+  .hero-text {
+    font-size: 14px; color: var(--text-soft);
+    line-height: 1.6; margin-top: 4px;
+    max-width: 380px;
+  }
+
+  .feature-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--card-border);
+    display: flex; gap: 14px; align-items: flex-start;
+    max-width: 400px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .feature-icon {
+    width: 44px; height: 44px;
+    background: var(--primary-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 20px;
+    color: var(--primary);
+  }
+  .feature-text h3 {
+    font-size: 14px; color: var(--primary);
+    font-weight: 600; margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .feature-text p {
+    font-size: 12.5px; color: var(--text-soft);
+    line-height: 1.45;
+  }
+
+  .badges {
+    display: flex; gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 1px;
+    box-shadow: var(--shadow-sm);
+    min-width: 72px;
+  }
+  .badge-icon { font-size: 13px; color: var(--primary); margin-bottom: 2px; }
+  .badge-label {
+    font-size: 9.5px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .badge-value {
+    font-size: 12px; color: var(--text-strong);
+    font-weight: 600; line-height: 1.2;
+  }
+
+  /* COLUMNA DERECHA */
+  .col-right { display: flex; flex-direction: column; gap: 16px; padding-top: 30px; }
+  .feature-card.right { max-width: 280px; margin-left: auto; }
+
+  /* CHAT CENTER */
+  .chat-wrap {
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    height: 76vh;
+    min-height: 580px;
+    max-height: 740px;
+    border: 1px solid rgba(91, 108, 247, 0.08);
+  }
+  .chat-header {
+    background: linear-gradient(135deg, #6776f5 0%, #4554d6 100%);
+    padding: 18px 22px;
+    color: white;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; flex: 1; }
+  .avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+  .header-info h1 {
+    font-size: 16px; font-weight: 600;
+    margin-bottom: 1px; letter-spacing: 0.2px;
+  }
+  .header-info p {
+    font-size: 11.5px; opacity: 0.9;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    background: #4ade80;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+  }
+  .reset-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 7px 13px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 11.5px; font-weight: 500;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .reset-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 22px 14px;
+    background: linear-gradient(to bottom, #fafbff, #ffffff);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .chat-messages::-webkit-scrollbar { width: 5px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: #d6dcf5; border-radius: 5px; }
+  .message {
+    max-width: 80%;
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .message.bot {
+    align-self: flex-start;
+    background: var(--primary-light);
+    color: var(--text-strong);
+    border-bottom-left-radius: 4px;
+  }
+  .message.user {
+    align-self: flex-end;
+    background: var(--primary);
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 8px rgba(91, 108, 247, 0.25);
+  }
+  .message.confirmation {
+    background: #d4edda;
+    color: #155724;
+    border-left: 3px solid #28a745;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    font-size: 13.5px;
+  }
+  .typing {
+    align-self: flex-start;
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    display: flex; gap: 4px;
+  }
+  .typing span {
+    width: 7px; height: 7px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out;
+    opacity: 0.6;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+
+  /* QUICK ACTIONS */
+  .quick-actions {
+    padding: 10px 18px 6px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    border-top: 1px solid #eef0ff;
+    background: #fafbff;
+  }
+  .quick-btn {
+    background: white;
+    border: 1px solid var(--card-border);
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 18px;
+    font-size: 12.5px; font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .quick-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(91, 108, 247, 0.25);
+  }
+  .quick-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* INPUT */
+  .chat-input {
+    padding: 12px 16px 16px;
+    background: white;
+    border-top: 1px solid #eef0ff;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .chat-input input {
+    flex: 1;
+    border: 1px solid #dde2ff;
+    border-radius: 22px;
+    padding: 11px 18px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+    background: #fafbff;
+  }
+  .chat-input input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(91, 108, 247, 0.1);
+  }
+  .btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn:active { transform: scale(0.95); }
+  .btn:disabled { background: #b8c0e0; cursor: not-allowed; }
+  .btn.recording {
+    background: #ef4444;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  /* FOOTER */
+  .footer {
+    position: relative; z-index: 1;
+    margin: 16px auto 24px;
+    max-width: 1320px;
+    padding: 14px 26px;
+    background: white;
+    border-radius: 60px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .footer-tagline {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text);
+    font-size: 13px; font-weight: 500;
+  }
+  .footer-tagline .icon {
+    width: 30px; height: 30px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+    font-size: 14px;
+  }
+  .footer-clinic { text-align: center; font-size: 13px; }
+  .footer-clinic strong { color: var(--primary); font-weight: 600; }
+  .footer-clinic span { color: var(--text-soft); }
+  .footer-phone {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-weight: 600; font-size: 13px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1180px) {
+    .layout {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+    }
+    .col-left, .col-right { padding-top: 0; }
+    .feature-card.right { margin-left: 0; }
+    .col-right { flex-direction: row; flex-wrap: wrap; }
+    .col-right .feature-card { max-width: calc(50% - 8px); }
+    .hero-title { font-size: 42px; }
+    .hero-subtitle { font-size: 22px; }
+  }
+  @media (max-width: 720px) {
+    .topbar { padding: 18px 20px; }
+    .layout { padding: 8px 16px 20px; gap: 18px; }
+    .hero-title { font-size: 34px; letter-spacing: -1.2px; }
+    .hero-subtitle { font-size: 18px; }
+    .col-right .feature-card { max-width: 100%; }
+    .chat-wrap { height: 78vh; }
+    .footer { margin: 14px 16px 18px; gap: 12px; padding: 14px 18px; }
+    .footer-clinic { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-logo">🦷</div>
+  <div class="topbar-name">Clínica Dental Gallego</div>
+</header>
+
+<main class="layout">
+
+  <aside class="col-left">
+    <div class="eyebrow">Demostración personalizada para</div>
+    <h1 class="hero-title">Clínica Dental<br>Gallego</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">
+      Odontología de <span class="accent">calidad</span> con trato <span class="accent">cercano</span> y tecnología <span class="accent">avanzada</span>
+    </p>
+    <p class="hero-text">
+      Te presentamos cómo nuestro asistente virtual atiende a tus pacientes 24/7 con la información real de tu clínica.
+    </p>
+
+    <div class="feature-card">
+      <div class="feature-icon">✨</div>
+      <div class="feature-text">
+        <h3>Asistente preparado con los detalles reales de la clínica</h3>
+        <p>Respuestas personalizadas y precisas sobre tratamientos, citas y servicios.</p>
+      </div>
+    </div>
+
+    <div class="badges">
+      <div class="badge">
+        <span class="badge-icon">📍</span>
+        <span class="badge-label">Ubicación</span>
+        <span class="badge-value">Valencia</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">💙</span>
+        <span class="badge-label">Enfoque</span>
+        <span class="badge-value">Atención humana</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">🦷</span>
+        <span class="badge-label">Tecnología</span>
+        <span class="badge-value">Avanzada</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">📊</span>
+        <span class="badge-label">Diagnóstico</span>
+        <span class="badge-value">Personalizado</span>
+      </div>
+    </div>
+  </aside>
+
+  <section class="chat-wrap">
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="avatar">🦷</div>
+        <div class="header-info">
+          <h1>Gala</h1>
+          <p><span class="status-dot"></span>Clínica Dental Gallego · Online</p>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetBtn" title="Reiniciar conversación">↻ Reiniciar</button>
+    </div>
+
+    <div class="chat-messages" id="messages"></div>
+
+    <div class="quick-actions" id="quickActions">
+      <button class="quick-btn" data-msg="Quiero pedir cita para una primera visita">📅 Pedir cita</button>
+      <button class="quick-btn" data-msg="Me interesa un tratamiento de implantes, ¿qué me podéis contar?">🦷 Implantes</button>
+      <button class="quick-btn" data-msg="¿Tenéis ortodoncia invisible? Me gustaría más información">✨ Ortodoncia invisible</button>
+      <button class="quick-btn" data-msg="¿Cómo funciona la primera visita?">💬 Primera visita</button>
+    </div>
+
+    <div class="chat-input">
+      <button class="btn" id="micBtn" title="Grabar audio">🎤</button>
+      <input type="text" id="userInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+      <button class="btn" id="sendBtn" title="Enviar">➤</button>
+    </div>
+  </section>
+
+  <aside class="col-right">
+    <div class="feature-card right">
+      <div class="feature-icon">🦷</div>
+      <div class="feature-text">
+        <h3>Trato cercano y cordial</h3>
+        <p>Atención humana desde el primer contacto.</p>
+      </div>
+    </div>
+    <div class="feature-card right">
+      <div class="feature-icon">✨</div>
+      <div class="feature-text">
+        <h3>Tecnología iTero 5</h3>
+        <p>Escaneo digital de alta precisión para tu comodidad.</p>
+      </div>
+    </div>
+    <div class="feature-card right">
+      <div class="feature-icon">🩻</div>
+      <div class="feature-text">
+        <h3>Radiología digital avanzada</h3>
+        <p>Diagnósticos más precisos y seguros.</p>
+      </div>
+    </div>
+    <div class="feature-card right">
+      <div class="feature-icon">📅</div>
+      <div class="feature-text">
+        <h3>Primera visita y revisiones gratuitas</h3>
+        <p>Cuidamos tu salud bucodental desde el primer momento.</p>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-tagline">
+    <span class="icon">✓</span>
+    Confianza, tecnología y cercanía para cuidar tu sonrisa
+  </div>
+  <div class="footer-clinic">
+    <strong>Clínica Dental Gallego · Valencia</strong><br>
+    <span>Odontología de calidad con diagnóstico personalizado</span>
+  </div>
+  <div class="footer-phone">📞 963 416 246</div>
+</footer>
+
+<script>
+const WEBHOOK_URL = 'https://ddd-ddd-n8n.lvfzoz.easypanel.host/webhook/gala-chat';
+
+const messagesEl = document.getElementById('messages');
+const inputEl = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+const micBtn = document.getElementById('micBtn');
+const quickActionsEl = document.getElementById('quickActions');
+
+const STORAGE_HISTORY_KEY = 'gala_history';
+const STORAGE_CONV_ID_KEY = 'gala_conv_id';
+const MAX_HISTORY = 30;
+
+function generateConversationId() {
+  return 'conv_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+}
+
+let conversationId = localStorage.getItem(STORAGE_CONV_ID_KEY);
+if (!conversationId) {
+  conversationId = generateConversationId();
+  localStorage.setItem(STORAGE_CONV_ID_KEY, conversationId);
+}
+let history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
+
+function setUIDisabled(disabled) {
+  sendBtn.disabled = disabled;
+  inputEl.disabled = disabled;
+  micBtn.disabled = disabled;
+  quickActionsEl.querySelectorAll('.quick-btn').forEach(b => b.disabled = disabled);
+  if (!disabled) inputEl.focus();
+}
+
+function addMessage(text, sender, save = true) {
+  const div = document.createElement('div');
+  div.className = 'message ' + sender;
+  if (sender === 'bot' && text.includes('reservada')) {
+    div.className = 'message confirmation';
+  }
+  div.textContent = text;
+  messagesEl.appendChild(div);
+  setTimeout(() => messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: 'smooth' }), 50);
+  if (save) {
+    history.push({ role: sender === 'user' ? 'user' : 'assistant', content: text });
+    if (history.length > MAX_HISTORY) history = history.slice(-MAX_HISTORY);
+    localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
+  }
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'typing';
+  div.id = 'typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  messagesEl.appendChild(div);
+  messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: 'smooth' });
+}
+function hideTyping() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+if (history.length === 0) {
+  addMessage('¡Hola! 👋 Soy Gala, la asistente de Clínica Dental Gallego.\nPuedo ayudarte a pedir cita, resolver dudas sobre tratamientos o lo que necesites. ¿En qué puedo ayudarte? 😊', 'bot');
+} else {
+  history.forEach(m => addMessage(m.content, m.role === 'user' ? 'user' : 'bot', false));
+}
+
+async function sendMessage(text, audioBase64 = null, audioMime = null) {
+  if (!text && !audioBase64) return;
+  if (text) addMessage(text, 'user');
+  inputEl.value = '';
+  setUIDisabled(true);
+  showTyping();
+
+  const payload = {
+    message: text || '',
+    history: history.slice(-20),
+    conversation_id: conversationId
+  };
+  if (audioBase64) payload.audio = { dataBase64: audioBase64, mimeType: audioMime };
+
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    hideTyping();
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const reply = data.response || 'No he podido responder, perdona. ¿Lo intentamos otra vez?';
+    addMessage(reply, 'bot');
+  } catch (err) {
+    hideTyping();
+    addMessage('⚠️ Error de conexión. Revisa la URL del webhook o tu conexión.', 'bot');
+    console.error(err);
+  }
+  setUIDisabled(false);
+}
+
+sendBtn.addEventListener('click', () => sendMessage(inputEl.value.trim()));
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendMessage(inputEl.value.trim());
+});
+
+quickActionsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.quick-btn');
+  if (!btn || btn.disabled) return;
+  sendMessage(btn.dataset.msg);
+});
+
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecording = false;
+
+micBtn.addEventListener('click', async () => {
+  if (!isRecording) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+      mediaRecorder.addEventListener('dataavailable', e => audioChunks.push(e.data));
+      mediaRecorder.addEventListener('stop', async () => {
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64 = reader.result.split(',')[1];
+          sendMessage('🎤 [audio]', base64, 'audio/webm');
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t => t.stop());
+      });
+      mediaRecorder.start();
+      isRecording = true;
+      micBtn.classList.add('recording');
+      micBtn.textContent = '⏹';
+    } catch (err) {
+      alert('No he podido acceder al micrófono.');
+      console.error(err);
+    }
+  } else {
+    mediaRecorder.stop();
+    isRecording = false;
+    micBtn.classList.remove('recording');
+    micBtn.textContent = '🎤';
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('¿Reiniciar conversación?')) return;
+  history = [];
+  localStorage.removeItem(STORAGE_HISTORY_KEY);
+  conversationId = generateConversationId();
+  localStorage.setItem(STORAGE_CONV_ID_KEY, conversationId);
+  messagesEl.innerHTML = '';
+  addMessage('¡Hola! 👋 Soy Gala, la asistente de Clínica Dental Gallego.\nPuedo ayudarte a pedir cita, resolver dudas sobre tratamientos o lo que necesites. ¿En qué puedo ayudarte? 😊', 'bot');
+  inputEl.focus();
+});
+</script>
+
+</body>
+</html>
